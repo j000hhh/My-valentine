@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Valentine ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* Sections */
+section {
+  padding: 40px 20px;
+}
+
+h1, h2 {
+  margin-bottom: 15px;
+}
+
+.card {
+  background: rgba(255,255,255,0.15);
+  border-radius: 20px;
+  padding: 25px;
+  max-width: 600px;
+  margin: auto;
+}
+
+/* Button */
+button {
+  background: white;
+  color: #ff4d6d;
+  border: none;
+  padding: 12px 25px;
+  font-size: 16px;
+  border-radius: 30px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+button:hover {
+  background: #ffe0e6;
+}
+
+/* Game */
+.game-area {
+  position: relative;
+  height: 300px;
+  margin-top: 20px;
+  overflow: hidden;
+}
+
+.heart {
+  position: absolute;
+  font-size: 32px;
+  cursor: pointer;
+  animation: fall linear;
+}
+
+@keyframes fall {
+  from { top: -40px; }
+  to { top: 100%; }
+}
+
+#gameMessage {
+  margin-top: 15px;
+  font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME -->
+<section>
+  <h1>❤️ Happy Valentine’s Day ❤️</h1>
+  <div class="card">
+    <h2>For My Love</h2>
+    <p>
+      From the moment you came into my life,<br>
+      everything became more beautiful.<br>
+      This little website is just for you 💕
+    </p>
+  </div>
+</section>
+
+<!-- LOVE LETTER -->
+<section>
+  <div class="card">
+    <h2>💌 A Message for You</h2>
+    <p>
+      You are my favorite person,<br>
+      my safe place,<br>
+      and my forever choice ❤️<br><br>
+      No matter where life takes us,<br>
+      I’ll always choose you.
+    </p>
+  </div>
+</section>
+
+<!-- GAME -->
+<section>
+  <div class="card">
+    <h2>🎮 Catch My Love</h2>
+    <p>Tap the falling hearts 💖</p>
+
+    <div class="game-area" id="gameArea"></div>
+
+    <div id="gameMessage">Ready? 💕</div>
+    <button onclick="startGame()">Start Game</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<section>
+  <p>Made with ❤️ just for you</p>
+</section>
+
+<script>
+const messages = [
+  "I love you ❤️",
+  "You are my everything 🌍",
+  "Forever us 💍",
+  "My heart is yours 💖",
+  "You make me smile 😊",
+  "My Valentine 🌹"
+];
+
+let gameInterval;
+
+function startGame() {
+  document.getElementById("gameMessage").innerText = "Catch the hearts 💕";
+  clearInterval(gameInterval);
+
+  gameInterval = setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 90 + "%";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+    heart.onclick = () => {
+      document.getElementById("gameMessage").innerText =
+        messages[Math.floor(Math.random() * messages.length)];
+      heart.remove();
+    };
+
+    document.getElementById("gameArea").appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+  }, 700);
+}
+</script>
+
+</body>
+</html>
